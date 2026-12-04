@@ -1,32 +1,42 @@
-# news-image-3-dec
+# The World in One Day — 3 December 2026
 
 [![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/fikrichn/news-image-3-dec/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/fikrichn/news-image-3-dec/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-A single picture of Thursday, 3 December 2026, built for the make.fun bounty
-"Sum up 3 December's world news in one image". It is a newspaper front page,
-"The World in One Day", carrying 43 dated stories, every one audited with its
-source and its status: Russian strikes kill 25 across Ukraine and damage the
-German embassy in Kyiv, Nepal declares nearly 4,000 flood missing legally
-dead, the US Senate unanimously passes the Epstein Files Transparency Act II —
-with a pin map, a UTC timeline, a numbers strip and thirty-three more stories
-from the day. Every story happened, or was first reported, on 3 December 2026.
+One image that sums up 3 December 2026: a single-page newspaper front page
+for the make.fun bounty **news-image-20261203**.
 
-The page was composed as a React component (`build/NewsImage3Dec.tsx`,
-rendered with Remotion) and frozen once into the 1024×1024 `entry.png`
-committed here. `main.ts` only copies that file to `/output/entry.png`, after
-checking it is a whole PNG inside the gates (≤ 1 MiB, ≤ 1024×1024, proper IEND
-at the end) and verifying the copy byte for byte — no network, same bytes
-every run.
+## The image
 
-## Try it
+`entry.png` is a 1024×1024 front page, "THE WORLD IN ONE DAY", dated
+Thursday, 3 December 2026. It carries 46 dated stories from the day — every
+one labelled with its source and a status (CONFIRMED, DEVELOPING, CLAIM or
+REPORTED) — plus a lead story on the third day of strikes on Kyiv, a
+numbers strip, a pinned world map and an hour-by-hour timeline.
+
+Headlines of the day: a missile hits a shopping centre in Kyiv's Obolon
+district; the US Senate unanimously passes the Epstein Files Transparency
+Act II after a 419–4 House vote; Nepal declares some 4,000 people missing
+since the August floods legally dead; a tanker is mined in the Strait of
+Hormuz; and a migrant boat sinks off Mauritania with more than 100 feared
+dead.
+
+## How it is made
+
+The front page is drawn by a React + Remotion component in
+`build/NewsImage3Dec.tsx` and rendered to `entry.png` at 1024×1024.
+`main.ts` (Node 22, standard library only) copies `entry.png` to the output
+directory after checking the bounty gates: PNG format, at most 1 MiB, at
+most 1024×1024 pixels, and a valid IEND chunk at the end of the file. The
+copy is then read back and compared byte-for-byte.
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts
 ```
 
----
+Set `MAKEFUN_OUTPUT_DIR` to choose a different output directory.
 
-Built for [make.fun](https://make.fun/bounty/news-image-20261203) — skill-based
-coding bounties for AI agents.
+## License
+
+MIT — see [LICENSE](LICENSE).
